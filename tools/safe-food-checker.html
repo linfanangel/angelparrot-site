@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parrot Safe Food Checker — Angel Parrot Aviary</title>
+  <meta name="description" content="Quickly check which fruits, veggies, nuts, and human foods are safe for Budgies, Conures, Quakers, Cockatiels, and small-to-medium parrots." />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <div class="announcement-bar">
+    <a href="cage-size-calculator.html">Need help picking a cage? Try our Free Cage Size Calculator →</a>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <img src="../images/logo.png" alt="Angel Parrot Logo" class="brand-logo" />
+
+        <span>Angel Parrot</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../blog/index.html">Blog</a></li>
+        <li class="dropdown">
+          <a href="safe-food-checker.html" class="active">Free Tools ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="safe-food-checker.html">Safe Food Checker</a></li>
+            <li><a href="cage-size-calculator.html">Cage Size Calculator</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#about">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 12px 20px 32px;">
+    <div class="ap-food-wrapper">
+      <div class="ap-food-header">
+        <h2>Parrot Safe Food Checker</h2>
+        <p>Quickly check which fruits, veggies, nuts, and human foods are safe for Budgies, Conures, Quakers, Cockatiels, and other small-to-medium parrots.</p>
+      </div>
+
+      <div class="ap-food-controls">
+        <input type="text" id="ap-food-search" placeholder="Search a food (e.g., apple, avocado, corn, almond)..." aria-label="Search parrot foods" />
+        <div class="ap-filter-btns" role="group" aria-label="Filter by safety level">
+          <button type="button" class="ap-filter-btn active" data-filter="all">All</button>
+          <button type="button" class="ap-filter-btn" data-filter="safe">🟢 Safe</button>
+          <button type="button" class="ap-filter-btn" data-filter="caution">🟡 Moderation</button>
+          <button type="button" class="ap-filter-btn" data-filter="toxic">🔴 Toxic</button>
+        </div>
+      </div>
+
+      <div id="ap-food-grid" class="ap-food-grid"></div>
+      <div id="ap-food-empty" class="ap-food-empty" style="display: none;">
+        No food found matching your search. When in doubt, stick to safe pellets, fresh veggies, and ask your avian vet!
+      </div>
+
+      <div class="ap-food-cta">
+        <div class="ap-food-cta-text">
+          <strong>Want an easy, balanced daily diet?</strong>
+          <span>Fresh fruits &amp; veggies are great, but high-quality pellets should make up the core of your parrot's diet.</span>
+        </div>
+        <a href="https://www.amazon.ca/s?k=parrot+pellets+budgie+conure&tag=angelparrot-20" target="_blank" rel="nofollow noopener" class="ap-food-amazon-btn">Shop Recommended Pellets →</a>
+      </div>
+
+      <p class="ap-food-disclaimer">
+        <em>Note: This guide is based on practical aviary experience for everyday feeding reference. Always wash produce thoroughly and avoid added salt, sugar, oil, or seasoning. As an Amazon Associate, Angel Parrot Aviary earns from qualifying purchases.</em>
+      </p>
+    </div>
+  </main>
+
+  <style>
+    .ap-food-wrapper {
+      max-width: 900px;
+      margin: 24px auto 48px;
+      padding: 36px 32px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+      font-family: inherit;
+      color: #2d3748;
+    }
+    .ap-food-header { text-align: center; margin-bottom: 24px; }
+    .ap-food-header h2 { margin: 0 0 10px 0; font-size: 30px; font-weight: 700; color: #1e4620; }
+    .ap-food-header p { margin: 0 auto; max-width: 660px; font-size: 16px; color: #4a5568; line-height: 1.6; }
+    .ap-food-controls { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+    #ap-food-search {
+      width: 100%; box-sizing: border-box; padding: 14px 18px; font-size: 16px;
+      border: 1px solid #cbd5e0; border-radius: 10px; background: #f8fafc; color: #1a202c;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    #ap-food-search:focus { outline: none; border-color: #2e7d32; background: #ffffff; }
+    .ap-filter-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .ap-filter-btn {
+      padding: 9px 16px; font-size: 14px; font-weight: 600; border: 1px solid #cbd5e0;
+      border-radius: 999px; background: #ffffff; color: #4a5568; cursor: pointer; transition: all 0.15s ease;
+    }
+    .ap-filter-btn:hover { border-color: #2e7d32; color: #1e4620; }
+    .ap-filter-btn.active { background: #2e7d32; color: #ffffff; border-color: #2e7d32; }
+    .ap-food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .ap-food-card {
+      padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .ap-food-card.status-safe { background: #f0f9f1; border-color: #c8e6c9; }
+    .ap-food-card.status-caution { background: #fffbeb; border-color: #fde68a; }
+    .ap-food-card.status-toxic { background: #fef2f2; border-color: #fecaca; }
+    .ap-food-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .ap-food-name { font-size: 16px; font-weight: 700; color: #1a202c; }
+    .ap-food-badge { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .status-safe .ap-food-badge { background: #d1fae5; color: #065f46; }
+    .status-caution .ap-food-badge { background: #fef3c7; color: #92400e; }
+    .status-toxic .ap-food-badge { background: #fee2e2; color: #991b1b; }
+    .ap-food-cat { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+    .ap-food-note { font-size: 14px; line-height: 1.45; color: #334155; margin: 0; }
+    .ap-food-empty {
+      text-align: center; padding: 28px 16px; color: #64748b; font-size: 15px;
+      background: #f8fafc; border-radius: 10px; border: 1px dashed #cbd5e0;
+    }
+    .ap-food-cta {
+      margin-top: 28px; display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; padding: 20px 22px; border-radius: 12px; background: #f0f7f1; border: 1px solid #c8e6c9;
+    }
+    .ap-food-cta-text { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #4a5568; }
+    .ap-food-cta-text strong { font-size: 16px; color: #1e4620; }
+    .ap-food-amazon-btn {
+      background: #ff9900; color: #111111 !important; font-weight: 700; font-size: 14px;
+      padding: 12px 18px; border-radius: 8px; text-decoration: none !important; white-space: nowrap;
+    }
+    .ap-food-amazon-btn:hover { background: #e68a00; }
+    .ap-food-disclaimer { margin: 16px 0 0 0; font-size: 13px; color: #718096; text-align: center; line-height: 1.5; }
+    @media (max-width: 640px) {
+      .ap-food-wrapper { padding: 24px 16px; }
+      .ap-food-cta { flex-direction: column; text-align: center; }
+    }
+  </style>
+
+  <script>
+    (function () {
+      const foods = [
+        { name: "Broccoli", cat: "Vegetable", status: "safe", note: "Raw or lightly steamed. Great source of vitamin A and calcium." },
+        { name: "Carrots", cat: "Vegetable", status: "safe", note: "Raw shredded, chopped, or lightly steamed; tops are safe too." },
+        { name: "Bell Peppers", cat: "Vegetable", status: "safe", note: "All colors are safe and rich in vitamin C; seeds inside are fine." },
+        { name: "Corn", cat: "Vegetable", status: "safe", note: "Fresh, cooked, or thawed plain corn. Great favorite treat!" },
+        { name: "Kale", cat: "Vegetable", status: "safe", note: "Nutrient-dense leafy green. Wash thoroughly before serving." },
+        { name: "Cucumber", cat: "Vegetable", status: "safe", note: "Hydrating and crisp, though low in nutrients—great for foraging." },
+        { name: "Zucchini / Squash", cat: "Vegetable", status: "safe", note: "Serve raw or lightly cooked without oil or salt." },
+        { name: "Sweet Potato", cat: "Vegetable", status: "safe", note: "Cook/steam thoroughly before feeding; packed with vitamin A." },
+        { name: "Peas", cat: "Vegetable", status: "safe", note: "Fresh, snow peas, or thawed plain frozen peas." },
+        { name: "Green Beans", cat: "Vegetable", status: "safe", note: "Serve fresh or steamed without seasoning." },
+        { name: "Cauliflower", cat: "Vegetable", status: "safe", note: "Raw or steamed florets." },
+        { name: "Celery", cat: "Vegetable", status: "safe", note: "Cut into small pieces so long strings don't cause crop issues." },
+        { name: "Bok Choy", cat: "Vegetable", status: "safe", note: "Safe, crunchy, and rich in minerals." },
+        { name: "Pumpkin", cat: "Vegetable", status: "safe", note: "Cooked plain flesh or raw/roasted unsalted pumpkin seeds." },
+        { name: "Spinach", cat: "Vegetable", status: "caution", note: "Healthy in small amounts, but high in oxalates which limit calcium absorption." },
+        { name: "Lettuce (Iceberg)", cat: "Vegetable", status: "caution", note: "Not toxic, just mostly water with very little nutrition—prefer dark leafy greens." },
+        { name: "Apple", cat: "Fruit", status: "safe", note: "Remove the core and ALL seeds first (apple seeds contain trace cyanide)." },
+        { name: "Blueberries", cat: "Fruit", status: "safe", note: "Great antioxidant-rich treat; watch for purple droppings afterward!" },
+        { name: "Strawberries", cat: "Fruit", status: "safe", note: "Wash well; serve a small piece as a sweet treat." },
+        { name: "Raspberries / Blackberries", cat: "Fruit", status: "safe", note: "Safe and fun for birds to pick apart." },
+        { name: "Banana", cat: "Fruit", status: "caution", note: "Safe in small amounts; higher in natural sugar." },
+        { name: "Mango", cat: "Fruit", status: "caution", note: "Safe flesh only—remove the large pit completely." },
+        { name: "Pear", cat: "Fruit", status: "safe", note: "Remove seeds and core before offering." },
+        { name: "Grapes", cat: "Fruit", status: "caution", note: "High in sugar—cut in half and offer only as an occasional treat." },
+        { name: "Orange / Mandarin", cat: "Fruit", status: "caution", note: "Safe occasionally, though high in sugar and citric acid." },
+        { name: "Melon / Watermelon", cat: "Fruit", status: "caution", note: "Hydrating occasional treat; high in sugar and water." },
+        { name: "Peach / Nectarine", cat: "Fruit", status: "safe", note: "Remove the pit completely (pits are toxic)." },
+        { name: "Cherry", cat: "Fruit", status: "safe", note: "Flesh is safe—ALWAYS remove the pit first." },
+        { name: "Kiwi", cat: "Fruit", status: "safe", note: "Safe with skin peeled; small seeds are fine." },
+        { name: "Papaya", cat: "Fruit", status: "safe", note: "Great tropical fruit treat; flesh is very nutritious." },
+        { name: "Pineapple", cat: "Fruit", status: "caution", note: "Fresh only in small amounts; avoid canned in syrup." },
+        { name: "Pomegranate", cat: "Fruit", status: "safe", note: "Wonderful foraging treat, though slightly messy!" },
+        { name: "Millet Spray", cat: "Seed / Treat", status: "caution", note: "Parrots love it! Best used as a training reward or weaning food." },
+        { name: "Sunflower Seeds", cat: "Seed / Treat", status: "caution", note: "Very high in fat—use strictly as a high-value training treat." },
+        { name: "Oats", cat: "Grain", status: "safe", note: "Plain dry rolled oats or plain cooked oatmeal (no milk or sugar)." },
+        { name: "Brown Rice / Quinoa", cat: "Grain", status: "safe", note: "Plain cooked without salt, oil, or butter." },
+        { name: "Almonds", cat: "Nut", status: "caution", note: "Plain raw or unsalted only. High in fat—tiny piece occasionally." },
+        { name: "Walnuts", cat: "Nut", status: "caution", note: "Raw unsalted only; great for foraging in moderation." },
+        { name: "Peanuts", cat: "Nut", status: "caution", note: "Avoid peanuts in the shell (risk of mold/aflatoxin); use sparingly if offered." },
+        { name: "Cooked Egg", cat: "Protein", status: "safe", note: "Fully cooked plain scrambled or boiled egg—great occasional protein boost." },
+        { name: "Whole Wheat Pasta", cat: "Grain", status: "caution", note: "Plain cooked without sauce or salt; occasional treat only." },
+        { name: "Avocado", cat: "Toxic Food", status: "toxic", note: "DEADLY to parrots! Contains persin, which can cause sudden heart failure." },
+        { name: "Chocolate", cat: "Toxic Food", status: "toxic", note: "DEADLY. Contains theobromine and caffeine—even a tiny bite is dangerous." },
+        { name: "Onion & Garlic", cat: "Toxic Food", status: "toxic", note: "Toxic to red blood cells and causes digestive damage. Never feed raw or cooked." },
+        { name: "Caffeine (Coffee / Tea / Soda)", cat: "Toxic Food", status: "toxic", note: "Causes rapid heartbeat, hyperactivity, and cardiac arrest." },
+        { name: "Alcohol", cat: "Toxic Food", status: "toxic", note: "Extremely toxic and can quickly depress organ systems." },
+        { name: "Xylitol (Sugar-Free Gum/Candy)", cat: "Toxic Food", status: "toxic", note: "Artificial sweetener that causes severe liver failure and hypoglycemia." },
+        { name: "Apple / Pear / Cherry Seeds & Pits", cat: "Toxic Food", status: "toxic", note: "Fruit flesh is safe, but seeds and pits contain cyanide compounds." },
+        { name: "Raw / Uncooked Beans", cat: "Toxic Food", status: "toxic", note: "Contain hemagglutinin, which is toxic. Always boil beans thoroughly first." },
+        { name: "Mushrooms", cat: "Toxic Food", status: "toxic", note: "Can cause digestive upset and liver issues—best to avoid completely." },
+        { name: "Rhubarb", cat: "Toxic Food", status: "toxic", note: "Very high in oxalic acid—toxic to kidneys." },
+        { name: "Salty Snacks (Chips / Crackers)", cat: "Human Food", status: "toxic", note: "Parrots cannot process high sodium—causes dehydration and kidney damage." },
+        { name: "Dairy (Milk / Cheese / Butter)", cat: "Human Food", status: "caution", note: "Birds are lactose intolerant; avoid milk and heavy dairy products." },
+        { name: "Fried / Greasy Foods", cat: "Human Food", status: "toxic", note: "High fat and salt strain the liver and lead to fatty liver disease." },
+        { name: "Raw Potato / Green Parts", cat: "Toxic Food", status: "toxic", note: "Contains solanine. Only feed thoroughly cooked plain white/sweet potato." }
+      ];
+
+      const grid = document.getElementById("ap-food-grid");
+      const empty = document.getElementById("ap-food-empty");
+      const searchInput = document.getElementById("ap-food-search");
+      const filterBtns = document.querySelectorAll(".ap-filter-btn");
+      let activeFilter = "all";
+
+      function statusLabel(status) {
+        if (status === "safe") return "Safe";
+        if (status === "caution") return "Moderation";
+        return "Toxic / Avoid";
+      }
+
+      function renderFoods() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        const filtered = foods.filter(item => {
+          const matchFilter = activeFilter === "all" || item.status === activeFilter;
+          const matchQuery = !q || item.name.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q) || item.note.toLowerCase().includes(q);
+          return matchFilter && matchQuery;
+        });
+
+        grid.innerHTML = filtered.map(item => `
+          <div class="ap-food-card status-${item.status}">
+            <div class="ap-food-card-top">
+              <span class="ap-food-name">${item.name}</span>
+              <span class="ap-food-badge">${statusLabel(item.status)}</span>
+            </div>
+            <span class="ap-food-cat">${item.cat}</span>
+            <p class="ap-food-note">${item.note}</p>
+          </div>
+        `).join("");
+
+        empty.style.display = filtered.length === 0 ? "block" : "none";
+      }
+
+      searchInput.addEventListener("input", renderFoods);
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.getAttribute("data-filter");
+          renderFoods();
+        });
+      });
+
+      renderFoods();
+    })();
+  </script>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Angel Parrot Aviary · Abbotsford, BC, Canada</p>
+      <p class="footer-disclosure">
+        Transparency note: As an Amazon Associate, Angel Parrot Aviary earns from qualifying purchases at no extra cost to you.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
