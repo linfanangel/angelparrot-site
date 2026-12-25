@@ -26,7 +26,6 @@ document.addEventListener("DOMContentLoaded", function () {
           <div style="display: flex; align-items: center; gap: 28px;">
             <a href="../index.html" class="brand">
               <img src="../images/logo.png" alt="Angel Parrot Logo" class="brand-logo" />
-              <span>Angel Parrot</span>
             </a>
             <ul class="nav-links" style="margin: 0;">
               <li><a href="../index.html">Home</a></li>
