@@ -100,7 +100,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     shareBtn.addEventListener("click", function () {
       const url = window.location.href;
-      if (navigator.share) {
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      if (isMobile && navigator.share) {
         navigator.share({ title: document.title, url: url }).catch(() => {});
       } else if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(showCopied).catch(() => fallbackCopy(url));
@@ -108,6 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
         fallbackCopy(url);
       }
     });
+
 
     function fallbackCopy(text) {
       const input = document.createElement("input");
