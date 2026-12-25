@@ -9,30 +9,8 @@
 </head>
 <body>
 
-  <div class="announcement-bar">
-    <a href="../tools/safe-food-checker.html">Free Parrot Tools: Safe Food Checker &amp; Cage Size Calculator →</a>
-  </div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="../index.html" class="brand">
-        <img src="../images/logo.png" alt="Angel Parrot Logo" class="brand-logo" />
-        <span>Angel Parrot</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="index.html" class="active">Blog</a></li>
-        <li class="dropdown">
-          <a href="../tools/safe-food-checker.html">Free Tools ▾</a>
-          <ul class="dropdown-menu">
-            <li><a href="../tools/safe-food-checker.html">Safe Food Checker</a></li>
-            <li><a href="../tools/cage-size-calculator.html">Cage Size Calculator</a></li>
-          </ul>
-        </li>
-        <li><a href="../index.html#about">About</a></li>
-      </ul>
-    </div>
-  </header>
+  <!-- 1. 自动加载顶部公告栏 + 导航栏 + 极简社媒图标 -->
+  <div id="site-header-slot"></div>
 
   <main class="blog-layout">
     <!-- Left Main Article -->
@@ -71,70 +49,4 @@
           <p style="margin: 0 0 14px 0; font-size: 14px; color: #4a5568;">
             Before sharing snacks from your kitchen, quickly check our <a href="../tools/safe-food-checker.html" style="color: #2e7d32; font-weight: 600; text-decoration: underline;">Parrot Safe Food Checker →</a>
           </p>
-          <a href="https://www.amazon.ca/s?k=hagen+tropican+parrot+pellets&tag=angelparrot-20" target="_blank" rel="nofollow noopener" style="display: inline-block; background: #ff9900; color: #111111; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; text-decoration: none;">
-            Shop Pellets on Amazon.ca →
-          </a>
-        </div>
-
-        <!-- 3. Natural Perches -->
-        <div style="background: #f0f7f1; border: 1px solid #c8e6c9; border-radius: 12px; padding: 20px 22px; margin-bottom: 20px;">
-          <h3 style="margin: 0 0 8px 0; font-size: 20px; color: #1e4620;">3. Natural Wood Perches</h3>
-          <p style="margin: 0 0 14px 0; font-size: 15px; color: #334155;">
-            Almost every cage comes with those plain, smooth wooden dowels. I usually swap those out right away for natural branches (like grapevine, manzanita, or applewood) in different thicknesses. It's so much better for their little feet, helps wear down their nails naturally, and gives them something fun to chew on.
-          </p>
-          <a href="https://www.amazon.ca/s?k=natural+wood+bird+perches+parrot&tag=angelparrot-20" target="_blank" rel="nofollow noopener" style="display: inline-block; background: #ff9900; color: #111111; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; text-decoration: none;">
-            Browse Natural Perches on Amazon.ca →
-          </a>
-        </div>
-
-        <!-- 4. Travel Carrier -->
-        <div style="background: #f0f7f1; border: 1px solid #c8e6c9; border-radius: 12px; padding: 20px 22px; margin-bottom: 24px;">
-          <h3 style="margin: 0 0 8px 0; font-size: 20px; color: #1e4620;">4. A Breathable Travel Carrier</h3>
-          <p style="margin: 0 0 14px 0; font-size: 15px; color: #334155;">
-            Even if you're mostly keeping your bird at home, having a safe, well-ventilated carrier is a must for pickup day, vet check-ups, or emergencies. Just make sure it has good airflow and a sturdy perch inside so they aren't sliding around on the drive.
-          </p>
-          <a href="https://www.amazon.ca/s?k=breathable+bird+travel+carrier+backpack&tag=angelparrot-20" target="_blank" rel="nofollow noopener" style="display: inline-block; background: #ff9900; color: #111111; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; text-decoration: none;">
-            View Travel Carriers on Amazon.ca →
-          </a>
-        </div>
-
-        <p style="font-size: 13px; color: #718096; text-align: center; line-height: 1.5; margin-top: 20px;">
-          <em>Just a quick note: As an Amazon Associate, Angel Parrot Aviary earns from qualifying purchases. I only link to types of supplies I'd genuinely use for our own birds—always check perches and toys now and then for wear and tear!</em>
-        </p>
-      </div>
-    </article>
-
-    <!-- Right Sidebar (Free Tools + Recent Guides + Essential Picks) -->
-    <aside class="blog-sidebar">
-      <div class="sidebar-box sidebar-box-tools">
-        <h3>Free Aviary Tools</h3>
-        <p>Not sure what's safe to eat or what cage size to buy? Check in seconds:</p>
-        <a href="../tools/safe-food-checker.html" class="sidebar-btn">Safe Food Checker →</a>
-        <a href="../tools/cage-size-calculator.html" class="sidebar-btn">Cage Size Calculator →</a>
-      </div>
-
-      <div class="sidebar-box">
-        <h3>Recent Care Guides</h3>
-        <div id="recent-guides-list"></div>
-      </div>
-
-      <div class="sidebar-box sidebar-box-picks">
-        <h3>Breeder's Essential Picks</h3>
-        <p>Cages, organic pellets, natural perches &amp; breathable travel carriers tested in our Abbotsford aviary.</p>
-        <a href="new-parrot-starter-kit.html" class="sidebar-amazon-btn">View Starter Kit Checklist →</a>
-      </div>
-    </aside>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Angel Parrot Aviary · Abbotsford, BC, Canada</p>
-      <p class="footer-disclosure">
-        Transparency note: As an Amazon Associate, Angel Parrot Aviary earns from qualifying purchases at no extra cost to you.
-      </p>
-    </div>
-  </footer>
-
-  <script src="../js/posts.js"></script>
-</body>
-</html>
+          <a href="https://www.amazon.ca/s?k=hagen+tropican+parrot+pellets&tag=angelparrot-20" target="_blank" rel="nofollow noopener" style="display: inline-block; background: #ff9900; color: #11

@@ -9,30 +9,8 @@
 </head>
 <body>
 
-  <div class="announcement-bar">
-    <a href="../tools/safe-food-checker.html">Free Parrot Tools: Safe Food Checker &amp; Cage Size Calculator →</a>
-  </div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="../index.html" class="brand">
-        <img src="../images/logo.png" alt="Angel Parrot Logo" class="brand-logo" />
-        <span>Angel Parrot</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="index.html" class="active">Blog</a></li>
-        <li class="dropdown">
-          <a href="../tools/safe-food-checker.html">Free Tools ▾</a>
-          <ul class="dropdown-menu">
-            <li><a href="../tools/safe-food-checker.html">Safe Food Checker</a></li>
-            <li><a href="../tools/cage-size-calculator.html">Cage Size Calculator</a></li>
-          </ul>
-        </li>
-        <li><a href="../index.html#about">About</a></li>
-      </ul>
-    </div>
-  </header>
+  <!-- 1. 自动加载顶部公告栏 + 导航栏 + 极简社媒图标 -->
+  <div id="site-header-slot"></div>
 
   <main class="blog-layout">
     <!-- Left Main Article -->
@@ -110,7 +88,7 @@
           Once your parrot feels comfortable stepping up and hanging out with you, one of the best ways to melt away any remaining nervousness is gentle head scratches. Slowly letting them enjoy gentle pets teaches them that being close to humans feels wonderful.
         </p>
 
-       <!-- 嵌入 YouTube Shorts 竖版撸鸟教学视频（居中无黑边版） -->
+        <!-- 嵌入 YouTube Shorts 竖版撸鸟教学视频（居中无黑边版） -->
         <div style="max-width: 320px; margin: 24px auto 28px auto; text-align: center;">
             <p style="font-size: 14px; color: #2e7d32; font-weight: 600; margin-bottom: 10px;">
                 Watch a quick demo: The right way to scratch &amp; bond with your parrot
@@ -126,7 +104,6 @@
             </div>
         </div>
 
-
         <div style="background: #fff8e1; border: 1px solid #ffe082; border-radius: 12px; padding: 18px 22px; margin-bottom: 24px;">
           <h3 style="margin: 0 0 8px 0; font-size: 17px; color: #795548;">Bonus Tip: What If Your Parrot Is Nippy or Bites?</h3>
           <p style="margin: 0; font-size: 15px; color: #4e342e;">
@@ -138,38 +115,19 @@
           Not sure which fruits or veggies are safe to use as training treats? Check our <a href="../tools/safe-food-checker.html" style="color: #2e7d32; font-weight: 600; text-decoration: underline;">Parrot Safe Food Checker →</a> or browse our <a href="new-parrot-starter-kit.html" style="color: #2e7d32; font-weight: 600; text-decoration: underline;">New Parrot Starter Kit Checklist →</a>
         </p>
       </div>
+
+      <!-- 2. 自动加载底部 Share 分享按钮 -->
+      <div id="blog-share-slot"></div>
     </article>
 
-    <!-- Right Sidebar (Free Tools + Recent Guides + Essential Picks) -->
-    <aside class="blog-sidebar">
-      <div class="sidebar-box sidebar-box-tools">
-        <h3>Free Aviary Tools</h3>
-        <p>Not sure what's safe to eat or what cage size to buy? Check in seconds:</p>
-        <a href="../tools/safe-food-checker.html" class="sidebar-btn">Safe Food Checker →</a>
-        <a href="../tools/cage-size-calculator.html" class="sidebar-btn">Cage Size Calculator →</a>
-      </div>
-
-        <div class="sidebar-box">
-            <h3>Recent Care Guides</h3>
-            <div id="recent-guides-list"></div>
-        </div>
-
-      <div class="sidebar-box sidebar-box-picks">
-        <h3>Breeder's Essential Picks</h3>
-        <p>Cages, organic pellets, natural perches &amp; breathable travel carriers tested in our Abbotsford aviary.</p>
-        <a href="new-parrot-starter-kit.html" class="sidebar-amazon-btn">View Starter Kit Checklist →</a>
-      </div>
-    </aside>
+    <!-- 3. 自动加载右侧边栏 -->
+    <aside id="blog-sidebar-slot" class="blog-sidebar"></aside>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Angel Parrot Aviary · Abbotsford, BC, Canada</p>
-      <p class="footer-disclosure">
-        Transparency note: As an Amazon Associate, Angel Parrot Aviary earns from qualifying purchases at no extra cost to you.
-      </p>
-    </div>
-  </footer>
+  <!-- 4. 自动加载页脚 + 彩色社媒按钮 -->
+  <div id="site-footer-slot"></div>
+
+  <script src="../js/blog-layout.js"></script>
   <script src="../js/posts.js"></script>
 </body>
 </html>
