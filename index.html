@@ -6,20 +6,21 @@
   <title>Angel Parrot Aviary — Gentle, Breeder-Tested Care for Happy Parrots</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body style="background: #FBF8F3;">
+<body>
 
-
+  <!-- 顶部公告栏 -->
   <div class="announcement-bar">
     <a href="tools/cage-size-calculator.html">‹ &nbsp; New Care Guides: Pellet Sizing, Safe Cages &amp; First-Aid Tips → &nbsp; ›</a>
   </div>
 
+  <!-- 顶部导航栏 -->
   <header class="site-header">
-    <div class="container header-inner" style="display: flex; align-items: center; justify-content: space-between;">
+    <div class="container header-inner">
       <div style="display: flex; align-items: center; gap: 28px;">
         <a href="index.html" class="brand">
           <img src="images/logo.png" alt="Angel Parrot Logo" class="brand-logo" />
         </a>
-        <ul class="nav-links" style="margin: 0;">
+        <ul class="nav-links">
           <li><a href="index.html" class="active">Home</a></li>
           <li><a href="blog/index.html">Blog</a></li>
           <li class="dropdown">
@@ -47,8 +48,7 @@
     </div>
   </header>
 
-
-  <!-- 1. Hero 全宽轮播大图 -->
+  <!-- 1. Hero 轮播大图 -->
   <section class="hero-slider" id="heroSlider">
     <div class="hero-slide active" style="background-image: url('images/hero-parrots.jpg');">
       <div class="hero-card">
@@ -57,9 +57,9 @@
         <a href="blog/index.html" class="sage-btn">Explore Care Guides</a>
       </div>
     </div>
-    <div class="hero-slide" style="background-image: url('images/hero-tame-budgie.jpg');">
+    <div class="hero-slide" style="background-image: url('images/hero-tame-parrot.jpg');">
       <div class="hero-card">
-        <h1>Tame your budgie</h1>
+        <h1>Tame Your Parrot</h1>
         <p>Gentle, trust-based guides tested in our own home aviary.</p>
         <a href="blog/how-to-tame-a-parrot.html" class="sage-btn">See More</a>
       </div>
@@ -72,7 +72,7 @@
 
   <!-- 2. 左图右文：Free Parrot Cage Size Calculator -->
   <section class="feature-split">
-    <img src="images/starter-kit-cover.jpeg" alt="Parrot Cage Size Calculator" />
+    <img src="images/cage-budgie-ringneck.jpeg" alt="Parrot Cage Size Calculator" />
     <div class="feature-text">
       <h2>Free Parrot Cage Size Calculator</h2>
       <p>Not sure what cage size or bar spacing is safe for your Budgie, Quaker, or Conure? Check in seconds with our free aviary tool.</p>
@@ -97,7 +97,8 @@
     </p>
   </section>
 
-  <footer class="site-footer" style="background: #1E3F20; color: #FAF6EE; padding: 28px 24px; text-align: center; margin-top: 0;">
+  <!-- 5. 页脚 -->
+  <footer class="site-footer">
     <div class="container">
       <p style="margin: 0 0 6px; font-size: 14px;">&copy; 2026 Angel Parrot Aviary · Abbotsford, BC, Canada</p>
       <p style="margin: 0; font-size: 12px; opacity: 0.8;">
@@ -106,34 +107,49 @@
     </div>
   </footer>
 
+  <!-- 首页轮播图切换脚本 -->
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
 
- <script src="js/posts.js"></script>
-<script>
-  (function renderHomeBlog() {
-    const grid = document.getElementById('home-blog-grid');
-    if (!grid || typeof BLOG_POSTS === 'undefined') return;
+    function goSlide(index) {
+      if (!slides.length) return;
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
 
-    // 按日期从新到旧取最新 3 篇
-    const latest = [...BLOG_POSTS]
-      .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-      .slice(0, 3);
+    // 每 6 秒自动温和淡入切换
+    setInterval(() => goSlide(currentSlide + 1), 6000);
+  </script>
 
-    grid.innerHTML = latest.map(post => {
-      // 把 js/posts.js 里的 ../images/... 和文章链接转换成首页适用的相对路径
-      const imgPath = (post.image || '').replace(/^\.\.\//, '');
-      const postUrl = post.url.startsWith('blog/') ? post.url : `blog/${post.url}`;
-      return `
-        <a href="${postUrl}" class="card" style="text-decoration: none; color: inherit;">
-          <img src="${imgPath}" alt="${post.title}" style="width: 100%; height: 200px; object-fit: cover; display: block; border-radius: 10px 10px 0 0;" onerror="this.style.display='none'" />
-          <div style="padding: 16px;">
-            <h3 style="margin: 0 0 8px; font-size: 18px; color: #1E3F20;">${post.title}</h3>
-            <span style="font-size: 13px; color: #64748b;">${post.date || ''}</span>
-          </div>
-        </a>
-      `;
-    }).join('');
-  })();
-</script>
+  <!-- 自动加载最新 3 篇博客 -->
+  <script src="js/posts.js"></script>
+  <script>
+    (function renderHomeBlog() {
+      const grid = document.getElementById('home-blog-grid');
+      if (!grid || typeof BLOG_POSTS === 'undefined') return;
+
+      const latest = [...BLOG_POSTS]
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+        .slice(0, 3);
+
+      grid.innerHTML = latest.map(post => {
+        const imgPath = (post.image || '').replace(/^\.\.\//, '');
+        const postUrl = post.url.startsWith('blog/') ? post.url : `blog/${post.url}`;
+        return `
+          <a href="${postUrl}" class="home-blog-card">
+            <img src="${imgPath}" alt="${post.title}" onerror="this.style.display='none'" />
+            <div class="home-blog-body">
+              <h3>${post.title}</h3>
+              <span class="post-date">${post.date || ''}</span>
+            </div>
+          </a>
+        `;
+      }).join('');
+    })();
+  </script>
 
 </body>
 </html>
