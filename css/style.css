@@ -910,3 +910,39 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* 防止切换页面时顶部导航栏闪烁或上下跳动 */
+#site-header,
+#site-header-slot {
+  min-height: 112px;
+  display: block;
+}
+
+/* 防止导航菜单高亮或悬停时字变粗导致左右挤动 */
+.nav-links a,
+.nav-links a:hover,
+.nav-links a.active {
+  font-weight: 600;
+}
+
+/* 提前给 Logo 占位，防止图片加载瞬间菜单左右跳动 */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 64px;   /* 如果你原来的 logo 更大或更小，改这两个数字即可 */
+  height: 64px;
+  object-fit: contain;
+  display: block;
+}
+
+/* 给顶部公告栏固定高度 */
+.announcement-bar {
+  height: 36px;
+  line-height: 36px;
+  overflow: hidden;
+}
+

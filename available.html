@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Available Birds &amp; Adoption Guide — Angel Parrot Aviary (Abbotsford, BC)</title>
+  <meta name="description" content="Hand-raised, tame baby parrots in Abbotsford, BC serving Greater Vancouver and Fraser Valley. View live availability on Kijiji or message us on Facebook. Only fully weaned babies with lifetime support and complimentary wing & nail trimming." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* available.html 专属内容区样式（与首页 Sage 绿、米白风格保持一致） */
+    .avail-page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 模块一：顶部实时在售引流区 */
+    .avail-hero {
+      text-align: center;
+      padding: 64px 20px 48px;
+    }
+    .avail-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #566e4a;
+      background: #edf2ea;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .avail-hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      color: #2c2a27;
+      margin: 0 0 14px;
+      line-height: 1.2;
+    }
+    .avail-hero p {
+      max-width: 660px;
+      margin: 0 auto 28px;
+      color: #6b655c;
+      font-size: 1.04rem;
+      line-height: 1.65;
+    }
+    .avail-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .avail-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #2c2a27;
+      border: 1.5px solid #2c2a27;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .avail-btn-outline:hover {
+      background: #2c2a27;
+      color: #ffffff;
+    }
+    .avail-subnote {
+      font-size: 0.9rem;
+      color: #6b655c;
+    }
+    .avail-subnote a {
+      color: #566e4a;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* 区块标题 */
+    .avail-section {
+      padding: 48px 0;
+    }
+    .avail-section-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .avail-section-header h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.95rem;
+      color: #2c2a27;
+      margin: 0 0 10px;
+    }
+    .avail-section-header p {
+      color: #6b655c;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* 模块二：8 个品种卡片（4 × 2 网格，带 4:3 图片框） */
+    .species-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+    .species-card {
+      background: #ffffff;
+      border: 1px solid #e6dfd5;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+      transition: transform 0.2s ease;
+    }
+    .species-card:hover {
+      transform: translateY(-3px);
+    }
+    .species-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background-color: #edf2ea;
+    }
+    .species-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+    .species-body h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      color: #2c2a27;
+      margin: 0 0 6px;
+    }
+    .species-mutations {
+      font-size: 0.82rem;
+      color: #566e4a;
+      font-weight: 600;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .species-body p {
+      color: #6b655c;
+      font-size: 0.91rem;
+      line-height: 1.55;
+      margin: 0 0 16px;
+    }
+    .card-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #566e4a;
+      text-decoration: none;
+    }
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 模块三：政策与服务 */
+    .policy-box {
+      background: #ffffff;
+      border: 1px solid #e6dfd5;
+      border-radius: 22px;
+      padding: 40px 32px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .policy-item {
+      padding: 20px;
+      background: #f9f7f3;
+      border-radius: 14px;
+      border: 1px solid #e6dfd5;
+    }
+    .policy-item h3 {
+      font-size: 1.05rem;
+      color: #2c2a27;
+      margin: 0 0 8px;
+    }
+    .policy-item p {
+      font-size: 0.92rem;
+      color: #6b655c;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* 模块四：社交媒体引流 */
+    .social-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .social-card {
+      background: #edf2ea;
+      border: 1px solid #d7e1d1;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    .social-card:hover {
+      transform: translateY(-2px);
+    }
+    .social-card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      color: #2c2a27;
+      margin: 0 0 8px;
+    }
+    .social-card p {
+      font-size: 0.9rem;
+      color: #6b655c;
+      line-height: 1.55;
+      margin: 0 0 14px;
+    }
+
+    /* 模块五：底部行动号召 */
+    .cta-banner {
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid #e6dfd5;
+      border-radius: 22px;
+      padding: 44px 28px;
+      margin: 24px 0 60px;
+    }
+    .cta-banner h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.8rem;
+      color: #2c2a27;
+      margin: 0 0 12px;
+    }
+    .cta-banner p {
+      color: #6b655c;
+      max-width: 560px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 640px) {
+      .policy-box { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部公告栏（与 index.html 完全一致） -->
+  <div id="site-header"></div>
+
+  <main class="avail-page">
+
+    <!-- 模块一：顶部实时在售引流区 -->
+    <section class="avail-hero">
+      <span class="avail-eyebrow">Abbotsford, BC &bull; Greater Vancouver</span>
+      <h1>Currently Available Birds</h1>
+      <p>
+        Because our hand-raised babies grow quickly and are reserved daily, we keep our real-time listings,
+        photos, and pricing updated on <strong>Kijiji</strong>. Reach out anytime on <strong>Facebook</strong>
+        to ask about upcoming clutches or place a reservation.
+      </p>
+      <div class="avail-actions">
+        <!-- TODO: 把下面的 YOUR_KIJIJI_LINK_HERE 换成你的 Kijiji 卖家主页链接 -->
+        <a href="YOUR_KIJIJI_LINK_HERE" target="_blank" rel="noopener" class="sage-btn">
+          View Live Listings on Kijiji
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61551575477055" target="_blank" rel="noopener" class="avail-btn-outline">
+          Message Us on Facebook
+        </a>
+      </div>
+      <p class="avail-subnote">
+        Want to see how tame and playful they are first?
+        <a href="https://www.youtube.com/channel/UCb2SHsa0Vk9zvF60u0O_GKw" target="_blank" rel="noopener">Watch our YouTube videos &rarr;</a>
+      </p>
+    </section>
+
+    <!-- 模块二：8 个常驻品种（4×2 网格，预留图片位置） -->
+    <section class="avail-section">
+      <div class="avail-section-header">
+        <h2>Species We Hand-Raise</h2>
+        <p>Raised in our home in Abbotsford with daily handling and socialization for sweet, confident companion temperaments.</p>
+      </div>
+
+      <div class="species-grid">
+        <div class="species-card">
+          <img src="images/conures.jpg" alt="Hand-raised Conures" class="species-img" />
+          <div class="species-body">
+            <div>
+              <h3>Conures</h3>
+              <div class="species-mutations">Green-Cheeked (Main) &bull; Black-Capped &bull; Crimson-Bellied &bull; Rose-Crowned</div>
+              <p>Playful, cuddly, and apartment-friendly companions with big personalities and affectionate bonding.</p>
+            </div>
+            <a href="YOUR_KIJIJI_LINK_HERE" target="_blank" rel="noopener" class="card-link">Check availability &rarr;</a>
+          </div>
+        </div>
+
+        <div class="species-card">
+          <img src="images/quakers.jpg" alt="Hand-raised Quaker Parrots" class="species-img" />
+          <div class="species-body">
+            <div>
+              <h3>Quaker Parrots</h3>
+              <div class="species-mutations">Green &bull; Blue &bull; Lutino &bull; Albino &bull; Opaline Turquoise</div>
+              <p>Clever, expressive, and impressive talkers who thrive on interactive daily time with their families.</p>
+            </div>
+            <a href="YOUR_KIJIJI_LINK_HERE" target="_blank" rel="noopener" class="card-link">Check availability &rarr;</a>
+          </div>
+        </div>
+
+        <div class="species-card">
+          <img src="images/lovebirds.jpg" alt="Hand-raised Lovebirds" class="species-img" />
+          <div class="species-body">
+            <div>
+              <h3>Lovebirds</h3>
+              <div class="species-mutations">Black-masked &bull; Orange-faced &bull; Blue &amp; Green Lines</div>
+              <p>Vibrant, curious, and full of energy. Our hand-fed lovebirds love stepping up and exploring beside you.</p>
+            </div>
+            <a href="YOUR_KIJIJI_LINK_HERE" target="_blank" rel="noopener" class="card-link">Check availability &rarr;</a>
+          </div>
+        </div>
+
+        <div class="species-card">
+          <img src="images/budgies.jpg" alt="Budgies and English Budgies" class="species-img" />
+          <div class="species-body">
+            <div>
+              <h3>Budgies &amp; English Budgies</h3>
+              <div class="species-mutations">Standard-line English &bull; Hand-tamed Baby Budgies</div>
+              <p>Active, agile standard-line English budgies and sweet baby budgies bred for vitality and longevity.</p>
+            </div>
+            <a href="YOUR_KIJIJI_LINK_HERE" target="_blank" rel="noopener" class="card-link">Check availability &rarr;</a>
+          </div>
+        </div>
+
+        <div class="species-card">
+          <img src="images/parrotlets.jpg" alt="Pacific Parrotlets" class="species-img" />
+          <div class="species-body">
+            <div>
+              <h3>Pacific Parrotlets</h3>
+              <div class="species-mutations">Blue &bull; Green &amp; Select Mutations</div>
+              <p>Tiny in size with a bold, charming personality—ideal for owners wanting a compact companion.</p>
+            </div>
+            <a href="YOUR_KIJIJI_LINK_HERE" target="_blank" rel="noopener" class="card-link">Check availability &rarr;</a>
+          </div>
+        </div>
+
+        <div class="species-card">
+          <img src="images/cockatiels.jpg" alt="Cockatiels" class="species-img" />
+          <div class="species-body">
+            <div>
+              <h3>Cockatiels</h3>
+              <div class="species-mutations">Lutino &amp; Hand-Raised Babies</div>
+              <p>Gentle, affectionate whistlers that make wonderful companions for families and first-time owners.</p>
+            </div>
+            <a href="YOUR_KIJIJI_LINK_HERE" target="_blank" rel="noopener" class="card-link">Check availability &rarr;</a>
+          </div>
+        </div>
+
+        <div class="species-card">
+          <img src="images/ringnecks.jpg" alt="Indian Ringneck Parrots" class="species-img" />
+          <div class="species-body">
+            <div>
+              <h3>Ringneck Parrots</h3>
+              <div class="species-mutations">Indian Ringnecks &bull; Select Color Mutations</div>
+              <p>Striking, intelligent, and vocal birds known for their clear speech potential and graceful tails.</p>
+            </div>
+            <a href="YOUR_KIJIJI_LINK_HERE" target="_blank" rel="noopener" class="card-link">Check availability &rarr;</a>
+          </div>
+        </div>
+
+        <div class="species-card">
+          <img src="images/others.jpg" alt="Other Select Parrot Species" class="species-img" />
+          <div class="species-body">
+            <div>
+              <h3>Other Select Species</h3>
+              <div class="species-mutations">Rainbow Lorikeets &bull; Red-Rumped Parrots &bull; Rosellas</div>
+              <p>We occasionally hand-raise specialty companions. Message us to see who is currently in the nursery.</p>
+            </div>
+            <a href="https://www.facebook.com/profile.php?id=61551575477055" target="_blank" rel="noopener" class="card-link">Ask about upcoming clutches &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块三：领养流程与核心政策 -->
+    <section class="avail-section">
+      <div class="policy-box">
+        <div class="avail-section-header">
+          <h2>Adoption Guide &amp; Aviary Policies</h2>
+          <p>Simple, transparent policies designed around the health and lifelong well-being of every bird.</p>
+        </div>
+
+        <div class="policy-grid">
+          <div class="policy-item">
+            <h3>1. Fully Weaned Babies Only</h3>
+            <p>
+              For every baby's safety and health, we do not sell unweaned chicks. All babies go home fully weaned,
+              eating independently, well-socialized, and comfortable stepping up.
+            </p>
+          </div>
+
+          <div class="policy-item">
+            <h3>2. $100 Deposit &amp; Lifetime Credit</h3>
+            <p>
+              A <strong>$100 non-refundable deposit</strong> reserves your chosen baby (e-Transfer accepted—message us for details).
+              If your plans change, your deposit never expires and counts as <strong>lifetime credit</strong> toward any future bird.
+            </p>
+          </div>
+
+          <div class="policy-item">
+            <h3>3. Lifetime Q&amp;A Support</h3>
+            <p>
+              Our care doesn't end on pickup day. Whether it's diet, cage setup, training, or behavior questions,
+              you are always welcome to reach out for free lifetime support.
+            </p>
+          </div>
+
+          <div class="policy-item">
+            <h3>4. Free Wing &amp; Nail Trimming</h3>
+            <p>
+              We offer <strong>complimentary wing and nail trimming</strong> for AngelParrot birds upon request—just let us know
+              ahead of time if you'd like a trim before pickup or on a future visit.
+            </p>
+          </div>
+
+          <div class="policy-item">
+            <h3>5. Pickup &amp; Canadian Shipping</h3>
+            <p>
+              Local pickup is in <strong>Abbotsford, BC</strong> (about 1 hour from Vancouver). Live air cargo shipping across
+              Canada can also be arranged via Air Canada Cargo or WestJet Cargo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块四：社交媒体引流 -->
+    <section class="avail-section">
+      <div class="avail-section-header">
+        <h2>See Our Birds in Action</h2>
+        <p>Follow along for daily hand-raising clips, baby updates, and available announcements.</p>
+      </div>
+      <div class="social-strip">
+        <div class="social-card">
+          <h3>YouTube</h3>
+          <p>Watch daily Shorts of our tame babies playing, stepping up, and chatting.</p>
+          <a href="https://www.youtube.com/channel/UCb2SHsa0Vk9zvF60u0O_GKw" target="_blank" rel="noopener" class="card-link">Visit YouTube &rarr;</a>
+        </div>
+        <div class="social-card">
+          <h3>Facebook</h3>
+          <p>Best way to message us directly, check upcoming clutches, and reserve a baby.</p>
+          <a href="https://www.facebook.com/profile.php?id=61551575477055" target="_blank" rel="noopener" class="card-link">Message on Facebook &rarr;</a>
+        </div>
+        <div class="social-card">
+          <h3>TikTok</h3>
+          <p>Quick behind-the-scenes clips from our Abbotsford home aviary.</p>
+          <a href="https://www.tiktok.com/@angelparrot_aviary" target="_blank" rel="noopener" class="card-link">Follow on TikTok &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块五：底部行动号召 -->
+    <section class="cta-banner">
+      <h2>Ready to Meet Your New Companion?</h2>
+      <p>Have a question about a specific species, mutation, or reservation deposit? Send us a message anytime.</p>
+      <div class="avail-actions">
+        <a href="https://www.facebook.com/profile.php?id=61551575477055" target="_blank" rel="noopener" class="sage-btn">Message on Facebook</a>
+        <a href="YOUR_KIJIJI_LINK_HERE" target="_blank" rel="noopener" class="avail-btn-outline">Browse Kijiji Listings</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚（与 index.html 完全一致） -->
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+</body>
+</html>
