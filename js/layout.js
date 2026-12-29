@@ -39,10 +39,10 @@
             </div>
   
             <div style="display: flex; align-items: center; gap: 16px;">
-              <a href="https://www.youtube.com/channel/UCb2SHsa0Vk9zvF60u0O_GKw" target="_blank" rel="noopener" title="YouTube" style="color: #1e4620; opacity: 0.78; display: inline-flex; align-items: center; text-decoration: none;">
+              <a href="https://www.youtube.com/@Angel_Parrot/" target="_blank" rel="noopener" title="YouTube" style="color: #1e4620; opacity: 0.78; display: inline-flex; align-items: center; text-decoration: none;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
               </a>
-              <a href="https://www.facebook.com/profile.php?id=61551575477055" target="_blank" rel="noopener" title="Facebook" style="color: #1e4620; opacity: 0.78; display: inline-flex; align-items: center; text-decoration: none;">
+              <a href="https://www.facebook.com/angelparrotaviary/" target="_blank" rel="noopener" title="Facebook" style="color: #1e4620; opacity: 0.78; display: inline-flex; align-items: center; text-decoration: none;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
               </a>
               <a href="https://www.tiktok.com/@angelparrot_aviary" target="_blank" rel="noopener" title="TikTok" style="color: #1e4620; opacity: 0.78; display: inline-flex; align-items: center; text-decoration: none;">
@@ -60,6 +60,12 @@
       footerPlaceholder.innerHTML = `
         <footer class="site-footer">
           <div class="container">
+            <p style="margin: 0 0 8px; font-size: 13px;">
+              <a href="https://www.kijiji.ca/o-profile/1022425305/listings/1" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">Kijiji</a> · 
+              <a href="https://www.youtube.com/@Angel_Parrot/" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">YouTube</a> · 
+              <a href="https://www.facebook.com/angelparrotaviary/" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">Facebook</a> · 
+              <a href="https://www.tiktok.com/@angelparrot_aviary" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">TikTok</a>
+            </p>
             <p style="margin: 0 0 6px; font-size: 14px;">&copy; 2026 Angel Parrot Aviary · Abbotsford, BC, Canada</p>
             <p style="margin: 0; font-size: 12px; opacity: 0.8;">
               Transparency note: As an Amazon Associate, Angel Parrot Aviary earns from qualifying purchases at no extra cost to you.
@@ -69,4 +75,3 @@
       `;
     }
   })();
-  
