@@ -9,7 +9,7 @@
   <style>
     .blog-index-header {
       text-align: center;
-      padding: 48px 20px 28px;
+      padding: 48px 20px 24px;
       max-width: 720px;
       margin: 0 auto;
     }
@@ -23,11 +23,138 @@
       font-size: 16px;
       color: var(--ap-text-muted);
     }
+
+    /* 搜索栏与分类筛选区 */
+    .blog-controls {
+      max-width: 1120px;
+      margin: 0 auto 24px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .search-box {
+      width: 100%;
+      max-width: 520px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 42px 12px 18px;
+      font-size: 15px;
+      border: 1px solid var(--ap-border);
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--ap-green-dark);
+      box-shadow: var(--ap-shadow);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-box input:focus {
+      border-color: var(--ap-sage);
+      box-shadow: 0 4px 16px rgba(30, 63, 32, 0.12);
+    }
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: var(--ap-text-muted);
+      cursor: pointer;
+      display: none;
+      padding: 4px 6px;
+    }
+    .search-clear.visible {
+      display: block;
+    }
+    .category-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .cat-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--ap-border);
+      background: #ffffff;
+      color: var(--ap-green-dark);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .cat-btn:hover {
+      border-color: var(--ap-sage);
+      background: #f2f6f2;
+    }
+    .cat-btn.active {
+      background: var(--ap-green-dark);
+      color: #ffffff;
+      border-color: var(--ap-green-dark);
+    }
+    .cat-btn .count {
+      opacity: 0.78;
+      font-weight: 500;
+      margin-left: 4px;
+    }
+
+    /* 工具栏：结果数 + 视图切换 */
+    .blog-toolbar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .results-status {
+      font-size: 14px;
+      color: var(--ap-text-muted);
+    }
+    .view-toggle {
+      display: inline-flex;
+      background: #ffffff;
+      border: 1px solid var(--ap-border);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: var(--ap-shadow);
+    }
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ap-text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .view-btn:hover {
+      color: var(--ap-green-dark);
+    }
+    .view-btn.active {
+      background: var(--ap-green-dark);
+      color: #ffffff;
+    }
+
+    /* 文章容器 */
     .blog-grid-container {
       max-width: 1120px;
       margin: 0 auto 64px;
       padding: 0 24px;
     }
+
+    /* 卡片视图（Grid / Icons） */
     .all-posts-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -71,15 +198,103 @@
       margin-bottom: 8px;
     }
     .post-card-title {
-      margin: 0 0 12px;
+      margin: 0 0 8px;
       font-size: 19px;
       line-height: 1.35;
       color: var(--ap-green-dark);
+    }
+    .post-card-excerpt {
+      margin: 0 0 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ap-text-muted);
     }
     .post-card-date {
       margin-top: auto;
       font-size: 13px;
       color: var(--ap-text-muted);
+    }
+
+    /* 列表视图（List） */
+    .all-posts-grid.list-view {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .all-posts-grid.list-view .post-card {
+      flex-direction: row;
+      align-items: center;
+      padding: 12px 18px;
+      gap: 18px;
+    }
+    .all-posts-grid.list-view .post-card:hover {
+      transform: translateX(4px);
+    }
+    .all-posts-grid.list-view .post-card img {
+      width: 88px;
+      height: 64px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .all-posts-grid.list-view .post-card-body {
+      padding: 0;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .all-posts-grid.list-view .post-card-main {
+      flex: 1;
+      min-width: 220px;
+    }
+    .all-posts-grid.list-view .post-card-meta {
+      margin-bottom: 3px;
+      font-size: 11px;
+    }
+    .all-posts-grid.list-view .post-card-title {
+      margin: 0;
+      font-size: 17px;
+    }
+    .all-posts-grid.list-view .post-card-excerpt {
+      display: none;
+    }
+    .all-posts-grid.list-view .post-card-date {
+      margin-top: 0;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .all-posts-grid.list-view .post-card img {
+        width: 68px;
+        height: 56px;
+      }
+      .all-posts-grid.list-view .post-card-body {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: #ffffff;
+      border: 1px dashed var(--ap-border);
+      border-radius: var(--ap-radius);
+      color: var(--ap-text-muted);
+    }
+    .no-results button {
+      margin-top: 12px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ap-green-dark);
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -93,6 +308,21 @@
       <p>Gentle, trust-based taming tips, nutrition guides, and breeder-tested advice from our Abbotsford aviary.</p>
     </div>
 
+    <div class="blog-controls">
+      <div class="search-box">
+        <input type="text" id="blog-search-input" placeholder="Search guides (e.g. taming, biting, pellet, cuttlebone)..." aria-label="Search blog guides" />
+        <button type="button" id="blog-search-clear" class="search-clear" aria-label="Clear search">&times;</button>
+      </div>
+      <div id="category-filters" class="category-filters"></div>
+      <div class="blog-toolbar">
+        <div id="results-status" class="results-status"></div>
+        <div class="view-toggle" role="group" aria-label="View mode">
+          <button type="button" class="view-btn active" id="view-grid-btn" title="Card Grid View">▦ Grid</button>
+          <button type="button" class="view-btn" id="view-list-btn" title="Compact List View">☰ List</button>
+        </div>
+      </div>
+    </div>
+
     <div class="blog-grid-container">
       <div id="all-posts-grid" class="all-posts-grid"></div>
     </div>
@@ -100,25 +330,153 @@
 
   <div id="site-footer"></div>
   <script src="../js/layout.js"></script>
-
   <script src="../js/posts.js"></script>
   <script>
-    // 自动读取 js/posts.js 里的所有文章，按日期从新到旧渲染成卡片
-    (function renderAllBlogPosts() {
+    (function initBlogIndex() {
       const grid = document.getElementById('all-posts-grid');
+      const filtersEl = document.getElementById('category-filters');
+      const searchInput = document.getElementById('blog-search-input');
+      const clearBtn = document.getElementById('blog-search-clear');
+      const statusEl = document.getElementById('results-status');
+      const gridBtn = document.getElementById('view-grid-btn');
+      const listBtn = document.getElementById('view-list-btn');
       if (!grid || typeof BLOG_POSTS === 'undefined') return;
 
-      const sorted = [...BLOG_POSTS].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      grid.innerHTML = sorted.map(post => `
-        <a href="${post.url}" class="post-card">
-          <img src="${post.image}" alt="${post.title}" onerror="this.style.display='none'" />
-          <div class="post-card-body">
-            <span class="post-card-meta">${post.category || 'Care Guide'}</span>
-            <h2 class="post-card-title">${post.title}</h2>
-            <span class="post-card-date">${post.date || ''}</span>
-          </div>
-        </a>
-      `).join('');
+      const sortedPosts = [...BLOG_POSTS].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const categories = typeof BLOG_CATEGORIES !== 'undefined'
+        ? BLOG_CATEGORIES
+        : [...new Set(sortedPosts.map(p => p.category).filter(Boolean))];
+
+      let activeCategory = 'All';
+      let searchQuery = '';
+
+      // 视图切换（并记住用户上次选的视图）
+      function setView(mode) {
+        const isList = mode === 'list';
+        grid.classList.toggle('list-view', isList);
+        gridBtn.classList.toggle('active', !isList);
+        listBtn.classList.toggle('active', isList);
+        try { localStorage.setItem('ap_blog_view', mode); } catch (e) {}
+      }
+
+      gridBtn.addEventListener('click', () => setView('grid'));
+      listBtn.addEventListener('click', () => setView('list'));
+
+      try {
+        const savedView = localStorage.getItem('ap_blog_view');
+        if (savedView === 'list') setView('list');
+      } catch (e) {}
+
+      function renderFilters() {
+        const counts = { All: sortedPosts.length };
+        sortedPosts.forEach(p => {
+          counts[p.category] = (counts[p.category] || 0) + 1;
+        });
+
+        const allTabs = ['All', ...categories];
+        filtersEl.innerHTML = allTabs.map(cat => `
+          <button type="button" class="cat-btn ${activeCategory === cat ? 'active' : ''}" data-category="${cat}">
+            ${cat}<span class="count">(${counts[cat] || 0})</span>
+          </button>
+        `).join('');
+
+        filtersEl.querySelectorAll('.cat-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-category');
+            renderFilters();
+            renderPosts();
+          });
+        });
+      }
+
+      function renderPosts() {
+        const stopWords = new Set(['my', 'a', 'an', 'the', 'is', 'are', 'was', 'were', 'do', 'does', 'did', 'to', 'of', 'in', 'on', 'for', 'and', 'or', 'with', 'how', 'why', 'what', 'when', 'can', 'i', 'you', 'your', 'it', 'its']);
+        const rawTerms = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        // 优先过滤掉常见虚词；如果用户只输入了虚词，就保留原词
+        const meaningfulTerms = rawTerms.filter(t => !stopWords.has(t));
+        const terms = meaningfulTerms.length > 0 ? meaningfulTerms : rawTerms;
+
+        const filtered = sortedPosts
+          .map(post => {
+            const matchCat = activeCategory === 'All' || post.category === activeCategory;
+            if (!matchCat) return null;
+            if (terms.length === 0) return { post, score: 0 };
+
+            const haystack = [
+              post.title || '',
+              post.category || '',
+              post.excerpt || '',
+              ...(Array.isArray(post.tags) ? post.tags : [])
+            ].join(' ').toLowerCase();
+
+            // 只要命中任意一个关键词就算匹配，并按命中个数打分排序
+            let score = 0;
+            terms.forEach(term => {
+              if (haystack.includes(term)) score += 1;
+            });
+
+            return score > 0 ? { post, score } : null;
+          })
+          .filter(Boolean)
+          .sort((a, b) => {
+            if (b.score !== a.score) return b.score - a.score;
+            return (b.post.date || '').localeCompare(a.post.date || '');
+          })
+          .map(item => item.post);
+
+        statusEl.textContent = `Showing ${filtered.length} guide${filtered.length === 1 ? '' : 's'}`
+          + (activeCategory !== 'All' ? ` in "${activeCategory}"` : '')
+          + (rawTerms.length > 0 ? ` matching "${searchQuery.trim()}"` : '');
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="no-results">
+              <p>No guides found matching your filter.</p>
+              <button type="button" id="reset-filters-btn">Show All Guides</button>
+            </div>
+          `;
+          document.getElementById('reset-filters-btn').addEventListener('click', () => {
+            activeCategory = 'All';
+            searchQuery = '';
+            searchInput.value = '';
+            clearBtn.classList.remove('visible');
+            renderFilters();
+            renderPosts();
+          });
+          return;
+        }
+
+        grid.innerHTML = filtered.map(post => `
+          <a href="${post.url}" class="post-card">
+            <img src="${post.image}" alt="${post.title}" onerror="this.style.display='none'" />
+            <div class="post-card-body">
+              <div class="post-card-main">
+                <span class="post-card-meta">${post.category || 'Care Guide'}</span>
+                <h2 class="post-card-title">${post.title}</h2>
+                ${post.excerpt ? `<p class="post-card-excerpt">${post.excerpt}</p>` : ''}
+              </div>
+              <span class="post-card-date">${post.date || ''}</span>
+            </div>
+          </a>
+        `).join('');
+      }
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearBtn.classList.toggle('visible', searchQuery.length > 0);
+        renderPosts();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearBtn.classList.remove('visible');
+        renderPosts();
+        searchInput.focus();
+      });
+
+      renderFilters();
+      renderPosts();
     })();
   </script>
 </body>
