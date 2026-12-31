@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Angel Parrot Aviary Sitemap (SEO)
+  Purpose: Lists all main pages and blog posts so Google can discover and index them faster.
+  Maintenance: Whenever you publish a new blog post, add a new <url><loc>...</loc></url> line below.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://angelparrot.com/</loc>
+    </url>
+    <url>
+        <loc>https://angelparrot.com/blog/</loc>
+    </url>
+    <url>
+        <loc>https://angelparrot.com/blog/bringing-home-a-baby-parrot.html</loc>
+    </url>
+    <url>
+        <loc>https://angelparrot.com/blog/understanding-avian-fragility.html</loc>
+    </url>
+    <url>
+        <loc>https://angelparrot.com/blog/male-vs-female-parrots.html</loc>
+    </url>
+    <url>
+        <loc>https://angelparrot.com/blog/cuttlebone-vs-bird-grit.html</loc>
+    </url>
+    <url>
+        <loc>https://angelparrot.com/blog/how-to-tame-a-parrot.html</loc>
+    </url>
+    <url>
+        <loc>https://angelparrot.com/blog/why-do-baby-conures-bite.html</loc>
+    </url>
+    <url>
+        <loc>https://angelparrot.com/blog/new-parrot-starter-kit.html</loc>
+    </url>
+    <url>
+        <loc>https://angelparrot.com/blog/bird-charcoal-for-stomach.html</loc>
+    </url>
+    <url>
+        <loc>https://angelparrot.com/blog/hagen-tropican-pellet-guide.html</loc>
+    </url>
+</urlset>

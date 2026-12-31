@@ -1,0 +1,6 @@
+# This file tells search engines (like Google) which pages they can crawl and index.
+# Allow: / means all public pages are allowed, and Sitemap points them to the page list.
+User-agent: *
+Allow: /
+
+Sitemap: https://angelparrot.com/sitemap.xml
