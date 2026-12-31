@@ -1,3 +1,16 @@
+// Google Analytics / Google Tag 全站统计
+(function() {
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtm.js?id=GTM-5G5Z2SQH";
+  document.head.appendChild(script);
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag("js", new Date());
+})();
+
 (function () {
     const path = window.location.pathname.replace(/\\/g, '/');
     const isSubdir = path.includes('/blog/') || path.includes('/tools/');
