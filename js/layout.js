@@ -1,14 +1,16 @@
-// Google Analytics / Google Tag 全站统计
+// Google Analytics 4 (GA4) 全站统计
 (function() {
+  const gaId = "G-NX9ZMQ524T";
   const script = document.createElement("script");
   script.async = true;
-  script.src = "https://www.googletagmanager.com/gtm.js?id=GTM-5G5Z2SQH";
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
   document.head.appendChild(script);
 
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   window.gtag = gtag;
   gtag("js", new Date());
+  gtag("config", gaId);
 })();
 
 (function () {
