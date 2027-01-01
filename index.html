@@ -26,14 +26,13 @@
         <a href="blog/how-to-tame-a-parrot.html" class="sage-btn">See More</a>
       </div>
     </div>
-    <!-- 第 3 张轮播图：手养牡丹鹦鹉宝宝 -->
-        <div class="hero-slide" style="background-image: url('images/hero-babies.jpeg');">
-        <div class="hero-card">
-            <h2>Hand-Raised Babies</h2>
-            <p>Sweet, well-socialized parrots raised in our home.</p>
-            <a href="available.html" class="sage-btn">View Available</a>
-        </div>
-        </div>
+    <div class="hero-slide" style="background-image: url('images/hero-babies.jpeg');">
+      <div class="hero-card">
+        <h2>Hand-Raised Babies</h2>
+        <p>Sweet, well-socialized parrots raised in our home.</p>
+        <a href="available.html" class="sage-btn">View Available</a>
+      </div>
+    </div>
 
     <div class="hero-dots">
       <button class="hero-dot active" onclick="goSlide(0)" aria-label="Slide 1"></button>
@@ -42,17 +41,30 @@
     </div>
   </section>
 
-  <!-- 2. 左图右文：Free Parrot Cage Size Calculator -->
+  <!-- 2. 实用小工具：Cage Size Calculator & Safe Food Checker -->
   <section class="feature-split">
     <img src="images/cage-budgie-ringneck.jpeg" alt="Parrot Cage Size Calculator" />
     <div class="feature-text">
-      <h2>Free Parrot Cage Size Calculator</h2>
-      <p>Not sure what cage size or bar spacing is safe for your Budgie, Quaker, or Conure? Check in seconds with our free aviary tool.</p>
-      <a href="tools/cage-size-calculator.html" class="sage-btn">Open Cage Calculator →</a>
+      <h2>Practical Parrot Calculators</h2>
+      <p>Not sure what cage size, bar spacing, or fresh foods are safe for your Budgie, Quaker, or Conure? Check in seconds with our breeder-tested guides.</p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="tools/cage-size-calculator.html" class="sage-btn">Cage Size Calculator →</a>
+        <a href="tools/safe-food-checker.html" class="sage-btn">Safe Food Checker →</a>
+      </div>
     </div>
   </section>
 
-  <!-- 3. From the blog 三栏自动读取 js/posts.js -->
+  <!-- 3. 互动小游戏：BirbHatch（独立区块，和正经工具区分开） -->
+  <section class="feature-split">
+    <div class="feature-text">
+      <h2>BirbHatch: Focus Buddy Game</h2>
+      <p>Need a quiet study or work companion? Hatch your own virtual birb, keep it happy while you focus, and take gentle breaks together—right in your browser.</p>
+      <a href="birbhatch.html" class="sage-btn">Play BirbHatch →</a>
+    </div>
+    <img src="images/birbhatch-cover.jpg" alt="BirbHatch Focus Buddy Game" onerror="this.src='images/hero-babies.jpeg'" />
+  </section>
+
+  <!-- 4. From the blog 三栏自动读取 js/posts.js -->
   <section class="home-blog-section">
     <h2>From the blog</h2>
     <div class="home-blog-grid" id="home-blog-grid"></div>
@@ -61,15 +73,15 @@
     </div>
   </section>
 
-  <!-- 4. About AngelParrot -->
+  <!-- 5. About AngelParrot -->
   <section class="about-band" id="about">
     <h2>About AngelParrot</h2>
     <p>
-      Welcome to AngelParrot, your premier destination for all things avian! We specialize in breeding beautiful and healthy birds, capturing stunning bird photography, and sharing practical, breeder-tested guides and free interactive tools to ensure your feathered friends thrive.
+      Welcome to AngelParrot, your premier destination for all things avian! We specialize in breeding beautiful and healthy birds, capturing stunning bird photography, and sharing practical, breeder-tested guides and interactive tools to ensure your feathered friends thrive.
     </p>
   </section>
 
-  <!-- 5. 页脚 -->
+  <!-- 6. 页脚（已去掉底端重复的 site-footer） -->
   <div id="site-footer"></div>
 
   <!-- 首页轮播图切换脚本 -->
@@ -85,7 +97,6 @@
       dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
     }
 
-    // 每 6 秒自动温和淡入切换
     setInterval(() => goSlide(currentSlide + 1), 6000);
   </script>
 
@@ -115,7 +126,6 @@
       }).join('');
     })();
   </script>
-  <div id="site-footer"></div>
   <script src="js/layout.js"></script>
 </body>
 </html>

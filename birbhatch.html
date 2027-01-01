@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BirbHatch — Cozy Parrot Incubation Timer | Angel Parrot Aviary</title>
+  <style>
+    :root {
+      --bg-warm: #fdf8f2;
+      --card-bg: #ffffff;
+      --accent: #e07a5f;
+      --accent-soft: #f4d5c6;
+      --nest-glow: #ffedd5;
+      --text-main: #3d342f;
+      --text-muted: #7c6f68;
+      --success: #52b788;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-warm);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    header p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* 主卡片：保温孵蛋区 */
+    .timer-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 12px 32px rgba(61, 52, 47, 0.06);
+      border: 1px solid #f0e6dc;
+      margin-bottom: 24px;
+    }
+
+    .incubator {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffaf3 30%, var(--nest-glow) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 36px rgba(224, 122, 95, 0.18);
+    }
+
+    .egg-icon {
+      font-size: 82px;
+      user-select: none;
+      transform-origin: bottom center;
+      transition: transform 0.3s ease;
+    }
+
+    .egg-wobble {
+      animation: wobble 2.6s ease-in-out infinite;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-6deg); }
+      50% { transform: rotate(5deg); }
+      75% { transform: rotate(-3deg); }
+    }
+
+    .status-text {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+      min-height: 20px;
+    }
+
+    .timer-display {
+      font-size: 3.4rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .mode-pills {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      border: 1px solid #e6d7cb;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pill.active {
+      background: var(--text-main);
+      color: #fff;
+      border-color: var(--text-main);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 26px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #f2ebe4;
+      color: var(--text-main);
+    }
+
+    .audio-row {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .audio-btn {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .stats-bar {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #ebe0d5;
+    }
+
+    /* 底部投票与 iOS 预约区 */
+    .vote-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 24px 20px;
+      border: 1px solid #f0e6dc;
+      box-shadow: 0 8px 24px rgba(61, 52, 47, 0.04);
+      text-align: left;
+    }
+    .badge {
+      display: inline-block;
+      background: #fff0e8;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .vote-card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .vote-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .vote-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      border: 2px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+      margin-bottom: 12px;
+    }
+    .vote-btn.voted {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .waitlist-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .waitlist-form input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #dfd3c8;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .waitlist-form button {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--text-main);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .feedback-msg {
+      font-size: 0.82rem;
+      color: var(--success);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    footer {
+      margin-top: 28px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>🥚 BirbHatch</h1>
+      <p>Focus to keep your parrot egg warm. By Angel Parrot Aviary.</p>
+    </header>
+
+    <!-- 核心孵蛋倒计时 -->
+    <div class="timer-card">
+      <div class="incubator">
+        <div id="eggVisual" class="egg-icon">🥚</div>
+      </div>
+
+      <div id="statusText" class="status-text">Ready to incubate</div>
+      <div id="timerDisplay" class="timer-display">25:00</div>
+
+      <div class="mode-pills">
+        <button class="pill active" onclick="setDuration(25, this)">25m Focus</button>
+        <button class="pill" onclick="setDuration(45, this)">45m Deep</button>
+        <button class="pill" onclick="setDuration(5, this)">5m Break</button>
+        <button class="pill" onclick="setDuration(0.1, this)">6s Demo</button>
+      </div>
+
+      <div class="controls">
+        <button id="startPauseBtn" class="btn btn-primary" onclick="toggleTimer()">Start</button>
+        <button class="btn btn-secondary" onclick="resetTimer()">Reset</button>
+      </div>
+
+      <div class="audio-row">
+        Ambient Sound:
+        <button id="audioToggleBtn" class="audio-btn" onclick="toggleAudio()">Off (Tap to play)</button>
+      </div>
+
+      <div class="stats-bar">
+        Eggs hatched this browser: <strong id="hatchedCount">0</strong> 🐥
+      </div>
+    </div>
+
+    <!-- 底部 iOS 投票与预约区 -->
+    <div class="vote-card">
+      <span class="badge">Coming Soon • iOS App</span>
+      <h2>Want BirbHatch on your iPhone?</h2>
+      <p>
+        Vote if you'd love an iOS version featuring <strong>Dynamic Island companion</strong>,
+        real aviary ASMR sounds, rare conure mutations, and a <strong>non-toxic Digital Resin Keepsake</strong>
+        frame for your own real bird (or Rainbow Bridge memorial).
+      </p>
+
+      <button id="voteBtn" class="vote-btn" onclick="castVote()">
+        <span id="voteText">❤️ Yes, I want the iOS App!</span>
+        (<span id="voteCount">128</span>)
+      </button>
+
+      <form class="waitlist-form" onsubmit="submitEmail(event)">
+        <input type="email" id="waitlistEmail" placeholder="Email for Launch Soon updates" required />
+        <button type="submit">Notify Me</button>
+      </form>
+      <div id="feedbackMsg" class="feedback-msg"></div>
+    </div>
+
+    <footer>
+      Part of <a href="index.html" target="_blank">Angel Parrot Aviary</a> • Explore Safe Food Checker & Cage Calculator
+    </footer>
+  </div>
+
+  <!-- 如果你有录好的真实鸟舍白噪音 MP3，把下面 src 换成你的音频文件路径即可 -->
+  <audio id="aviaryAudio" loop>
+    <source src="" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    let selectedMinutes = 25;
+    let remainingSeconds = selectedMinutes * 60;
+    let timerInterval = null;
+    let isRunning = false;
+    let isAudioOn = false;
+
+    const timerDisplay = document.getElementById("timerDisplay");
+    const statusText = document.getElementById("statusText");
+    const eggVisual = document.getElementById("eggVisual");
+    const startPauseBtn = document.getElementById("startPauseBtn");
+    const hatchedCountEl = document.getElementById("hatchedCount");
+    const audioEl = document.getElementById("aviaryAudio");
+    const audioToggleBtn = document.getElementById("audioToggleBtn");
+
+    // 读取本地孵化记录
+    let hatchedCount = parseInt(localStorage.getItem("birb_hatched_count") || "0", 10);
+    hatchedCountEl.textContent = hatchedCount;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function setDuration(minutes, btn) {
+      if (isRunning) pauseTimer();
+      selectedMinutes = minutes;
+      remainingSeconds = Math.round(minutes * 60);
+      timerDisplay.textContent = formatTime(remainingSeconds);
+      eggVisual.textContent = "🥚";
+      statusText.textContent = "Ready to incubate";
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function toggleTimer() {
+      if (isRunning) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      if (remainingSeconds <= 0) remainingSeconds = Math.round(selectedMinutes * 60);
+      isRunning = true;
+      startPauseBtn.textContent = "Pause";
+      statusText.textContent = "Keeping the egg warm...";
+      eggVisual.textContent = "🥚";
+      eggVisual.classList.add("egg-wobble");
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        timerDisplay.textContent = formatTime(Math.max(0, remainingSeconds));
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          isRunning = false;
+          eggVisual.classList.remove("egg-wobble");
+          eggVisual.textContent = "🦜";
+          statusText.textContent = "Hatched! Meet your baby conure!";
+          startPauseBtn.textContent = "Hatch Again";
+          hatchedCount++;
+          localStorage.setItem("birb_hatched_count", hatchedCount);
+          hatchedCountEl.textContent = hatchedCount;
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      isRunning = false;
+      eggVisual.classList.remove("egg-wobble");
+      startPauseBtn.textContent = "Resume";
+      statusText.textContent = "Paused";
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      remainingSeconds = Math.round(selectedMinutes * 60);
+      timerDisplay.textContent = formatTime(remainingSeconds);
+      eggVisual.textContent = "🥚";
+      statusText.textContent = "Ready to incubate";
+      startPauseBtn.textContent = "Start";
+    }
+
+    function toggleAudio() {
+      if (!audioEl.querySelector("source").getAttribute("src")) {
+        alert("提示：把 <audio> 标签里的 src 换成你录制的真实鸟舍 .mp3 文件链接，就能播放白噪音啦！");
+        return;
+      }
+      if (isAudioOn) {
+        audioEl.pause();
+        isAudioOn = false;
+        audioToggleBtn.textContent = "Off (Tap to play)";
+      } else {
+        audioEl.play();
+        isAudioOn = true;
+        audioToggleBtn.textContent = "Playing 🔊";
+      }
+    }
+
+    // 底部投票逻辑（目前用 localStorage 演示，正式上线建议接入表单/后端统计）
+    const voteBtn = document.getElementById("voteBtn");
+    const voteText = document.getElementById("voteText");
+    const voteCountEl = document.getElementById("voteCount");
+    let hasVoted = localStorage.getItem("birb_ios_voted") === "true";
+    let voteCount = parseInt(localStorage.getItem("birb_ios_vote_count") || "128", 10);
+
+    if (hasVoted) {
+      voteBtn.classList.add("voted");
+      voteText.textContent = "✓ Voted for iOS App!";
+    }
+    voteCountEl.textContent = voteCount;
+
+    function castVote() {
+      if (hasVoted) return;
+      hasVoted = true;
+      voteCount++;
+      localStorage.setItem("birb_ios_voted", "true");
+      localStorage.setItem("birb_ios_vote_count", voteCount);
+      voteCountEl.textContent = voteCount;
+      voteBtn.classList.add("voted");
+      voteText.textContent = "✓ Voted for iOS App!";
+      document.getElementById("feedbackMsg").textContent = "Thank you! Your vote helps prioritize the iOS launch.";
+    }
+
+    function submitEmail(e) {
+      e.preventDefault();
+      const email = document.getElementById("waitlistEmail").value;
+      document.getElementById("feedbackMsg").textContent = `Saved! We'll notify ${email} when BirbHatch iOS launches.`;
+      document.getElementById("waitlistEmail").value = "";
+    }
+  </script>
+</body>
+</html>
